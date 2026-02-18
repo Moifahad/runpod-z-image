@@ -47,11 +47,9 @@ from diffusers import ZImagePipeline
 pipe = ZImagePipeline.from_pretrained(
     MODEL_ID,
     torch_dtype=DTYPE,
+    low_cpu_mem_usage=False,
 )
 pipe.to(DEVICE)
-
-# Enable memory optimizations
-pipe.enable_model_cpu_offload()
 
 print("[z-image] Model loaded and ready.")
 
